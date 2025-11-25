@@ -1,5 +1,5 @@
 <?php
-$host = 'localhost';
+$host = 'db';
 $dbname = 'ecomdb';
 $username = 'admin';
 $password = 'uoc2025';
