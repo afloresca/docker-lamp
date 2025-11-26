@@ -85,28 +85,6 @@ function formatPrice($price) {
 }
 
 /**
- * Check if user is admin
- */
-function isAdmin() {
-    return isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true;
-}
-
-/**
- * Sanitize input data
- */
-function sanitizeInput($data) {
-    return htmlspecialchars(strip_tags(trim($data)));
-}
-
-/**
- * Redirect to URL
- */
-function redirect($url) {
-    header("Location: $url");
-    exit;
-}
-
-/**
  * Get cart item count
  */
 function getCartItemCount() {
@@ -196,5 +174,27 @@ function getOrderDetails($pdo, $order_id) {
     $order['items'] = $items_stmt->fetchAll(PDO::FETCH_ASSOC);
     
     return $order;
+}
+
+/**
+ * Check if user is admin
+ */
+function isAdmin() {
+    return isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true;
+}
+
+/**
+ * Sanitize input data
+ */
+function sanitizeInput($data) {
+    return htmlspecialchars(strip_tags(trim($data)));
+}
+
+/**
+ * Redirect to URL
+ */
+function redirect($url) {
+    header("Location: $url");
+    exit;
 }
 ?>

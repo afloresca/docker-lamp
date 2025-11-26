@@ -80,7 +80,7 @@ if (!empty($_SESSION['cart'])) {
                 <?php foreach ($cart_items as $item): ?>
                     <tr>
                         <td><?php echo $item['product']['name']; ?></td>
-                        <td>$<?php echo $item['product']['price']; ?></td>
+                        <td><?php echo $item['product']['price']; ?>€</td>
                         <td>
                             <form method="POST" style="display: inline;">
                                 <input type="hidden" name="product_id" value="<?php echo $item['product']['id']; ?>">
@@ -88,7 +88,7 @@ if (!empty($_SESSION['cart'])) {
                                 <button type="submit" name="action" value="update">Update</button>
                             </form>
                         </td>
-                        <td>$<?php echo $item['subtotal']; ?></td>
+                        <td><?php echo $item['subtotal']; ?>€</td>
                         <td>
                             <form method="POST">
                                 <input type="hidden" name="product_id" value="<?php echo $item['product']['id']; ?>">
@@ -101,7 +101,7 @@ if (!empty($_SESSION['cart'])) {
             <tfoot>
                 <tr>
                     <td colspan="3"><strong>Total</strong></td>
-                    <td colspan="2"><strong>$<?php echo $total; ?></strong></td>
+                    <td colspan="2"><strong><?php echo $total; ?>€</strong></td>
                 </tr>
             </tfoot>
         </table>

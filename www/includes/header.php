@@ -2,6 +2,7 @@
 // Include necessary files
 include 'config/database.php';
 include 'functions.php';
+include 'auth.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

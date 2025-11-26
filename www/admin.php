@@ -1,12 +1,12 @@
 <?php
 session_start();
 include 'config/database.php';
-include 'includes/auth.php';
+include 'includes/header.php';
+
 
 // Require admin authentication
 requireAdminAuth();
 
-include 'includes/header.php';
 
 // Get orders
 $orders_stmt = $pdo->query("

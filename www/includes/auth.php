@@ -1,12 +1,4 @@
 <?php
-/**
- * Authentication and authorization functions
- */
-
-/**
- * Check if admin is logged in
- * If not, show login form
- */
 function requireAdminAuth() {
     if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
         // Check if login form was submitted
@@ -23,7 +15,6 @@ function requireAdminAuth() {
             }
         }
         
-        // Show login form
         showAdminLoginForm($error ?? '');
         exit;
     }
@@ -35,10 +26,8 @@ function requireAdminAuth() {
 function verifyAdminCredentials($username, $password) {
     global $pdo;
     
-    // For simplicity, we're using hardcoded credentials
-    // In a real application, you would verify against the database
     $valid_username = 'admin';
-    $valid_password = 'admin123'; // In production, this should be hashed
+    $valid_password = 'admin123'; 
     
     return $username === $valid_username && $password === $valid_password;
 }

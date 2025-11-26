@@ -21,7 +21,7 @@ $products_stmt->execute([$category_id]);
             <div class="product-card">
                 <img src="images/products/<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>">
                 <h3><?php echo $product['name']; ?></h3>
-                <p class="price">$<?php echo $product['price']; ?></p>
+                <p class="price"><?php echo $product['price']; ?>€</p>
                 <a href="product.php?id=<?php echo $product['id']; ?>" class="btn">View Details</a>
             </div>
         <?php endwhile; ?>

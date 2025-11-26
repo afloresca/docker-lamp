@@ -18,7 +18,7 @@ $product = $stmt->fetch(PDO::FETCH_ASSOC);
     <div class="product-info">
         <h1><?php echo $product['name']; ?></h1>
         <p class="category">Category: <?php echo $product['category_name']; ?></p>
-        <p class="price">$<?php echo $product['price']; ?></p>
+        <p class="price"><?php echo $product['price']; ?>€</p>
         <p class="description"><?php echo $product['description']; ?></p>
         <p class="stock">In Stock: <?php echo $product['stock']; ?></p>
         
