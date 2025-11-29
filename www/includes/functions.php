@@ -81,7 +81,7 @@ function getCartItems($pdo, $cart) {
  * Format price with currency
  */
 function formatPrice($price) {
-    return '$' . number_format($price, 2);
+    return number_format($price, 2) . ' €';
 }
 
 /**

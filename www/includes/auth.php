@@ -26,10 +26,24 @@ function requireAdminAuth() {
 function verifyAdminCredentials($username, $password) {
     global $pdo;
     
-    $valid_username = 'admin';
-    $valid_password = 'admin123'; 
-    
-    return $username === $valid_username && $password === $valid_password;
+    try {
+        // Query the admin_users table
+        $stmt = $pdo->prepare("SELECT username, password FROM admin_users WHERE username = ?");
+        $stmt->execute([$username]);
+        $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        // If admin found and password matches
+        if ($admin && password_verify($password, $admin['password'])) {
+            return true;
+        }
+        
+        return false;
+        
+    } catch (PDOException $e) {
+        // Log error (in production) or handle gracefully
+        error_log("Admin login error: " . $e->getMessage());
+        return false;
+    }
 }
 
 /**
@@ -42,7 +56,7 @@ function showAdminLoginForm($error = '') {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin Login - Online Store</title>
+        <title>Admin Login - On Your Feet Store</title>
         <link rel="stylesheet" href="../css/style.css">
         <style>
             .login-container {
@@ -84,13 +98,7 @@ function showAdminLoginForm($error = '') {
                 </div>
                 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
-            </form>
-            
-            <div style="text-align: center; margin-top: 15px;">
-                <p><strong>Default Credentials:</strong></p>
-                <p>Username: admin</p>
-                <p>Password: admin123</p>
-            </div>
+            </form>            
         </div>
     </body>
     </html>

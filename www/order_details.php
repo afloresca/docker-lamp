@@ -1,7 +1,7 @@
 <?php
 session_start();
 include 'config/database.php';
-include 'includes/auth.php';
+include 'includes/header.php';
 
 // Require admin authentication
 requireAdminAuth();
@@ -14,8 +14,6 @@ $order = getOrderDetails($pdo, $order_id);
 if (!$order) {
     die("Order not found.");
 }
-
-include 'includes/header.php';
 ?>
 
 <div class="container">

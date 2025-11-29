@@ -1,20 +1,26 @@
-ONLINE STORE SETUP INSTRUCTIONS
-===============================
+ON YOUR FEET STORE SETUP INSTRUCTIONS
+=====================================
 
 1. INSTALLATION
-   - Install XAMPP with PHP 8.1.x
-   - Extract this zip file to: C:\xampp\htdocs\deepcom\
+   - This project is intended to be execute inside docker
+   - To execute it in docker 
+      - go inside docker-lamp folder
+      - execute docker compose up -d
+
 
 2. DATABASE SETUP
-   - Start Apache and MySQL in XAMPP Control Panel
-   - Open browser and go to: http://localhost/deepcom/setup_database.php
+   - Open browser and go to: http://localhost/setup_database.php
    - This will automatically create the database and sample data
+   - Or go to http://localhost:8080/ 
+      - username: root
+      - password: uoc2025
 
 3. ACCESS THE STORE
-   - Main store: http://localhost/deepcom/
-   - Admin panel: http://localhost/deepcom/admin.php
+   - Main store: http://localhost/
+   - Admin panel: http://localhost/admin.php
      Username: admin
-     Password: admin123
+     Password: uoc2025
+   - An Admin access has been implemented in the header, to test it easily. This access should be removed in a production environment.
 
 4. FEATURES IMPLEMENTED
    - Complete database design
@@ -29,7 +35,7 @@ ONLINE STORE SETUP INSTRUCTIONS
    ✅ Point 1: Database design and implementation
    ✅ Point 2: Basic HTML/PHP store structure
    ✅ Point 3: Shopping cart management
-   ✅ Point 4: Online purchase process
-   ✅ Point 5: Admin panel (optional)
+   ✅ Point 4: On line purchase process
+   ✅ Point 5: Admin panel
 
-Note: Placeholder images are included. Replace with actual product images.
+Note: Images have been retrieved randomly from internet. Sneaker photo is AI created for fun.

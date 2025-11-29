@@ -1,7 +1,6 @@
 <?php
 session_start();
 include 'config/database.php';
-include 'includes/header.php';
 
 // Initialize cart if not exists
 if (!isset($_SESSION['cart'])) {
@@ -9,34 +8,42 @@ if (!isset($_SESSION['cart'])) {
 }
 
 // Handle cart actions
-if ($_POST['action'] ?? '' == 'add') {
-    $product_id = $_POST['product_id'];
-    $quantity = $_POST['quantity'];
-    
-    // Check if product already in cart
-    if (isset($_SESSION['cart'][$product_id])) {
-        $_SESSION['cart'][$product_id] += $quantity;
-    } else {
-        $_SESSION['cart'][$product_id] = $quantity;
-    }
-}
+$action = isset($_POST['action']) ? (string) $_POST['action'] : '';
 
-if ($_POST['action'] ?? '' == 'update') {
-    $product_id = $_POST['product_id'];
-    $quantity = $_POST['quantity'];
-    
-    if ($quantity <= 0) {
-        unset($_SESSION['cart'][$product_id]);
-    } else {
-        $_SESSION['cart'][$product_id] = $quantity;
-    }
-}
+switch ($action) {
+    case 'add':
+        $product_id = intval($_POST['product_id'] ?? 0);
+        $quantity = intval($_POST['quantity'] ?? 1);
 
-if ($_POST['action'] ?? '' == 'remove') {
-    $product_id = $_POST['product_id'];
-    unset($_SESSION['cart'][$product_id]);
-}
+        if ($product_id > 0 && $quantity > 0) {
+            if (isset($_SESSION['cart'][$product_id])) {
+                $_SESSION['cart'][$product_id] += $quantity;
+            } else {
+                $_SESSION['cart'][$product_id] = $quantity;
+            }
+        }
+        break;
 
+    case 'update':
+        $product_id = intval($_POST['product_id'] ?? 0);
+        $quantity = intval($_POST['quantity'] ?? 0);
+
+        if ($product_id > 0) {
+            if ($quantity <= 0) {
+                unset($_SESSION['cart'][$product_id]);
+            } else {
+                $_SESSION['cart'][$product_id] = $quantity;
+            }
+        }
+        break;
+
+    case 'remove':
+        $product_id = intval($_POST['product_id'] ?? 0);
+        if ($product_id > 0) {
+            unset($_SESSION['cart'][$product_id]);
+        }
+        break;
+}
 // Calculate total
 $total = 0;
 $cart_items = [];
@@ -58,6 +65,8 @@ if (!empty($_SESSION['cart'])) {
         ];
     }
 }
+
+include 'includes/header.php';
 ?>
 
 <div class="container">

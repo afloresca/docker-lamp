@@ -9,14 +9,14 @@ include 'auth.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Store</title>
+    <title>On Your Feet Store</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
         <nav>
             <div class="logo">
-                <a href="index.php" style="color: white; text-decoration: none;">Online Store</a>
+                <a href="index.php" style="color: white; text-decoration: none;">On Your Feet Store</a>
             </div>
             <ul>
                 <li><a href="index.php">Home</a></li>
