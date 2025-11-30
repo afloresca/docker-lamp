@@ -1,6 +1,6 @@
 <?php
 // Database setup script
-$host = 'localhost:3306';
+$host = 'db:3306';
 $username = 'admin';
 $password = 'uoc2025';
 
@@ -13,7 +13,7 @@ try {
     $pdo->exec("USE ecomdb");
     
     // Read and execute SQL file
-    $sql = file_get_contents('ecomdb.sql');
+    $sql = file_get_contents('create.sql');
     $pdo->exec($sql);
     
     echo "Database setup successfully!";
